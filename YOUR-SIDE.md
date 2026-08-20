@@ -1,51 +1,52 @@
 # What you need to do (your side)
 
-Repo is already live: https://github.com/dmytropaduchak/simple-workflow-risk  
+Repo: https://github.com/dmytropaduchak/simple-workflow-risk  
 Release: https://github.com/dmytropaduchak/simple-workflow-risk/releases/tag/v0.1.0  
-Local clone: `~/Documents/GITHUB/freelance/simple-workflow-risk`
 
-Agent built the Action. You only finish GitHub Marketplace (and Stripe later).
-
----
-
-## Do now (Marketplace)
-
-1. Open the release:  
-   https://github.com/dmytropaduchak/simple-workflow-risk/releases/tag/v0.1.0
-
-2. Click **Publish this Action to the GitHub Marketplace** (button on the release page).
-
-3. Accept the Marketplace terms if asked.
-
-4. Fill listing:
-   - **Primary category:** Security / Continuous integration (whatever GitHub offers closest to Security)
-   - **Icon / color:** already set in `action.yml` (shield / blue)
-   - Short description: warn on risky workflow patterns
-
-5. Publish.
-
-6. Optional smoke test — on any repo:
-   ```yaml
-   - uses: dmytropaduchak/simple-workflow-risk@v0.1.0
-     with:
-       github-token: ${{ secrets.GITHUB_TOKEN }}
-   ```
-   Open a PR that touches `.github/workflows` and confirm the sticky comment.
+There is **no “Publish” button on an already-created release page**. That is normal.
 
 ---
 
-## Later (money — not for v0.1)
+## How Marketplace publish actually works
 
-7. Stripe Payment Link for Pro (`fail-on` enforced). No Lemon.  
-8. Add 2–3 Marketplace screenshots (PR comment, annotations, job summary).
+GitHub only shows the Marketplace option when you **draft a new release** (or edit a release), after opening `action.yml`.
+
+### Steps
+
+1. Open **`action.yml` on GitHub**  
+   https://github.com/dmytropaduchak/simple-workflow-risk/blob/main/action.yml  
+
+2. Look for a blue banner: **“Publish this Action to the GitHub Marketplace”** → click **Draft a release**.  
+   If there is no banner: use  
+   https://github.com/dmytropaduchak/simple-workflow-risk/releases/new  
+
+3. On the draft form, check **Publish this Action to the GitHub Marketplace**.  
+   - If the checkbox is **greyed out**: click the link to accept the **GitHub Marketplace Developer Agreement**, then come back.  
+   - Publishing also needs **2FA** on your GitHub account.
+
+4. Pick **Primary category** (Security or Continuous integration).
+
+5. Tag: use a **new** tag, e.g. `v0.1.1` (do not reuse `v0.1.0` if it already exists).  
+   Title: `v0.1.1`  
+   Description (simple):  
+   `Warn on risky workflow patterns: unpinned actions, pull_request_target, script injection, curl|bash, permissions write-all.`
+
+6. Click **Publish release**.
+
+After that, the Action listing appears on Marketplace (usually quickly).
 
 ---
 
-## Naming rule (suite)
+## Why you did not see a button on v0.1.0
 
-| Product | Name |
-| --- | --- |
-| This | `simple-workflow-risk` |
-| Next | `simple-secret-diff`, `simple-actions-cost`, … |
+`v0.1.0` was created with `gh release create` from the CLI. That path does **not** offer the Marketplace checkbox. Marketplace is a **UI checkbox on Draft/Edit release**, not a post-publish button.
 
-Always **`simple-<thing>`**.
+---
+
+## Later (money)
+
+Stripe Payment Link for Pro (`fail-on`). No Lemon.
+
+## Naming
+
+Suite prefix: `simple-*` → this repo is `simple-workflow-risk`.
