@@ -10,7 +10,7 @@ inputs:
     required: false
     default: ${{ github.token }}
   fail-on:
-    description: "Warn only for now. Future Pro: none | medium | high (fail the job)."
+    description: "none = report only; medium or high = fail the job when findings match that severity."
     required: false
     default: none
   workflow-path:

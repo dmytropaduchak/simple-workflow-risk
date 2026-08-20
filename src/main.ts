@@ -36,7 +36,7 @@ function formatFindings(findings: Finding[]): string {
     MARKER,
     "## Simple Workflow Risk",
     "",
-    `Found **${findings.length}** issue(s). Warn only by default (job stays green).`,
+    `Found **${findings.length}** issue(s).`,
     "",
     "| Severity | Rule | Location | Detail |",
     "| --- | --- | --- | --- |",

@@ -1,14 +1,16 @@
 # simple-workflow-risk
 
-Warns on risky GitHub Actions workflow patterns:
+Scans your GitHub Actions workflows for common security mistakes and reports them on the pull request. It runs on the GitHub runner, reads workflow YAML locally, and does not send your code to an external service.
+
+Use it to catch risky CI patterns before they land on `main`.
+
+## What it checks
 
 - unpinned actions (`@main`, `@master`, `@latest`, `@v1`)
 - `pull_request_target`
 - script injection via `github.event.*` in `run:`
 - `curl | bash` / `curl | sh`
 - `permissions: write-all`
-
-Free: **comment + annotations, job stays green** (`fail-on: none`).
 
 ## Usage
 
@@ -38,13 +40,9 @@ jobs:
 
 | Input | Default | Description |
 | --- | --- | --- |
-| `github-token` | `${{ github.token }}` | For sticky PR comments |
+| `github-token` | `${{ github.token }}` | Token used to post sticky PR comments |
 | `fail-on` | `none` | `none` warn only; `medium` / `high` fail the job |
-| `workflow-path` | `.github/workflows` | Where to scan |
-
-## Privacy
-
-Runs on your GitHub-hosted runner. Workflow YAML is read locally. Nothing is sent to external servers in this version.
+| `workflow-path` | `.github/workflows` | Directory that contains workflow YAML files |
 
 ## Develop
 
