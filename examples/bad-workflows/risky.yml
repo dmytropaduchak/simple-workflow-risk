@@ -1,0 +1,15 @@
+name: bad-example
+on:
+  pull_request_target:
+
+permissions: write-all
+
+jobs:
+  risky:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@main
+      - name: inject
+        run: echo "${{ github.event.pull_request.title }}"
+      - name: pipe
+        run: curl -fsSL https://example.com/install.sh | bash

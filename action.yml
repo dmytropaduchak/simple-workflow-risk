@@ -1,0 +1,22 @@
+name: Simple Workflow Risk
+description: Warn on risky GitHub Actions workflow patterns (unpinned actions, pull_request_target, script injection, curl|bash).
+author: Dmytro Paduchak
+branding:
+  icon: shield
+  color: blue
+inputs:
+  github-token:
+    description: Token used to post sticky PR comments (default GITHUB_TOKEN).
+    required: false
+    default: ${{ github.token }}
+  fail-on:
+    description: "Warn only for now. Future Pro: none | medium | high (fail the job)."
+    required: false
+    default: none
+  workflow-path:
+    description: Directory that contains workflow YAML files.
+    required: false
+    default: .github/workflows
+runs:
+  using: node20
+  main: dist/index.js
