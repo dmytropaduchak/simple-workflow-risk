@@ -23973,9 +23973,7 @@ function formatFindings(findings) {
       MARKER,
       "## Simple Workflow Risk",
       "",
-      "No risky workflow patterns found in scanned files.",
-      "",
-      "_Free scan \xB7 suite prefix `simple-`_"
+      "No risky workflow patterns found in scanned files."
     ].join("\n");
   }
   const rows = findings.map((f) => {
@@ -23987,13 +23985,11 @@ function formatFindings(findings) {
     MARKER,
     "## Simple Workflow Risk",
     "",
-    `Found **${findings.length}** issue(s). Free tier warns only (job stays green).`,
+    `Found **${findings.length}** issue(s). Warn only by default (job stays green).`,
     "",
     "| Severity | Rule | Location | Detail |",
     "| --- | --- | --- | --- |",
-    rows,
-    "",
-    "_Part of the `simple-*` Actions suite \xB7 Pro fail-gate coming later (Stripe)_"
+    rows
   ].join("\n");
 }
 async function upsertPrComment(token, body) {

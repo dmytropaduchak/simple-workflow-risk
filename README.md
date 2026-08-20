@@ -1,7 +1,5 @@
 # simple-workflow-risk
 
-Part of the **`simple-*`** GitHub Actions suite.
-
 Warns on risky GitHub Actions workflow patterns:
 
 - unpinned actions (`@main`, `@master`, `@latest`, `@v1`)
@@ -10,7 +8,7 @@ Warns on risky GitHub Actions workflow patterns:
 - `curl | bash` / `curl | sh`
 - `permissions: write-all`
 
-Free tier: **comment + annotations, job stays green** (`fail-on: none`).
+Free: **comment + annotations, job stays green** (`fail-on: none`).
 
 ## Usage
 
@@ -31,10 +29,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dmytropaduchak/simple-workflow-risk@v0.1.0
+      - uses: dmytropaduchak/simple-workflow-risk@v0.1.1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          # fail-on: none   # default — Pro later: medium | high
 ```
 
 ## Inputs
@@ -42,16 +39,12 @@ jobs:
 | Input | Default | Description |
 | --- | --- | --- |
 | `github-token` | `${{ github.token }}` | For sticky PR comments |
-| `fail-on` | `none` | `none` warn only; `medium` / `high` fail (ready for Pro) |
+| `fail-on` | `none` | `none` warn only; `medium` / `high` fail the job |
 | `workflow-path` | `.github/workflows` | Where to scan |
 
 ## Privacy
 
-Runs on **your** GitHub-hosted runner. Workflow YAML is read locally. Nothing is sent to our servers in v0.1.
-
-## Suite naming
-
-All products use the `simple-` prefix, e.g. `simple-workflow-risk`, later `simple-secret-diff`, `simple-actions-cost`.
+Runs on your GitHub-hosted runner. Workflow YAML is read locally. Nothing is sent to external servers in this version.
 
 ## Develop
 
